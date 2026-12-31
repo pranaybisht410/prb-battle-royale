@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #0b0f16;
+  }
+}
+
+.font-display {
+  font-family: "Oxanium", system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek range/scrollbar suppression */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.45);
+  border-radius: 3px;
+}
+
+/* Mobile-safe viewport heights and touch hygiene */
+.touch-control {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes prbRotatePhone {
+  0%, 15% {
+    transform: rotate(0deg);
+  }
+  50%, 80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.prb-rotate-phone {
+  animation: prbRotatePhone 2.4s ease-in-out infinite;
+}
+
+@keyframes prbCoinFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--coin-drift, 0px), 108vh, 0) rotate(540deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.prb-coin-particle {
+  animation: prbCoinFall var(--coin-dur, 1.8s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--coin-delay, 0s) forwards;
+}
+
+@keyframes prbTopUpGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.5), 0 0 34px rgba(34, 211, 238, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(251, 191, 36, 0.78), 0 0 46px rgba(34, 211, 238, 0.52);
+  }
+}
+
+.prb-topup-glow {
+  animation: prbTopUpGlow 2.4s ease-in-out infinite;
+}
+
